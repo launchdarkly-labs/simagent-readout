@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SimAgent: what the moonshot proved (and where it goes)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ld-ink: #191919;
+      --ld-white: #FFFFFF;
+      --ld-n-50: #F8F8F8;
+      --ld-n-100: #EFEFEF;
+      --ld-n-200: #D1D6D9;
+      --ld-n-300: #A7A9AC;
+      --ld-n-500: #6D6E71;
+      --ld-n-600: #414042;
+      --ld-n-700: #2C2C2C;
+      --ld-blue: #405BFF;
+      --ld-blue-tint: #EEF1FF;
+      --ld-purple: #A34FDE;
+      --ld-purple-tint: #F7EEFD;
+      --ld-orange: #FF9D29;
+      --ld-orange-tint: #FFF3E2;
+      --ld-border: #D1D6D9;
+
+      --ld-font-display: 'Sora', system-ui, sans-serif;
+      --ld-font-body: 'Inter', system-ui, sans-serif;
+      --ld-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --content-max: 740px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ld-white);
+      color: var(--ld-ink);
+      font-family: var(--ld-font-body);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      background: var(--ld-ink);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2C2C2C;
+    }
+    .topbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ld-white);
+      font-family: var(--ld-font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .topbar .logo svg { display: block; }
+    .topbar .tag {
+      font-family: var(--ld-font-body);
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ld-n-300);
+    }
+
+    /* ---------- Post header ---------- */
+    .post-header {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 64px 32px 28px;
+      border-bottom: 1px solid var(--ld-border);
+    }
+    .eyebrow {
+      font-family: var(--ld-font-body);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ld-blue);
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-family: var(--ld-font-display);
+      font-weight: 700;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -0.022em;
+      margin: 0 0 16px;
+      color: var(--ld-ink);
+    }
+    .dek {
+      font-family: var(--ld-font-body);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ld-n-600);
+      margin: 0 0 20px;
+      max-width: 60ch;
+    }
+    .meta {
+      font-family: var(--ld-font-body);
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--ld-n-500);
+      margin: 0;
+    }
+    .meta span { color: var(--ld-n-600); }
+
+    /* ---------- Article ---------- */
+    article {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 36px 32px 72px;
+    }
+    article p { margin: 0 0 16px; }
+
+    h2 {
+      font-family: var(--ld-font-display);
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 40px 0 14px;
+      color: var(--ld-ink);
+    }
+    h3 {
+      font-family: var(--ld-font-body);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.3;
+      margin: 24px 0 8px;
+      color: var(--ld-ink);
+    }
+
+    article a {
+      color: var(--ld-blue);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ld-blue);
+    }
+    article a:hover { background: rgba(64,91,255,0.06); }
+
+    article strong {
+      font-weight: 600;
+      color: var(--ld-ink);
+    }
+
+    code {
+      font-family: var(--ld-font-mono);
+      font-size: 0.88em;
+      background: var(--ld-n-50);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ld-n-700);
+      border: 1px solid var(--ld-n-200);
+    }
+
+    article ul {
+      margin: 0 0 16px;
+      padding-left: 0;
+      list-style: none;
+    }
+    article ul li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+    article ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 6px;
+      height: 2px;
+      background: var(--ld-blue);
+    }
+
+    /* ---------- Results table ---------- */
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 24px;
+      font-size: 15px;
+    }
+    .results-table th,
+    .results-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ld-border);
+      vertical-align: top;
+    }
+    .results-table th {
+      font-family: var(--ld-font-body);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ld-n-500);
+      background: var(--ld-n-50);
+      border-bottom: 1px solid var(--ld-border);
+    }
+    .results-table td.num {
+      font-family: var(--ld-font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ld-ink);
+      white-space: nowrap;
+    }
+    .results-table td.num em {
+      font-style: normal;
+      color: var(--ld-blue);
+    }
+
+    /* ---------- Diagram block ---------- */
+    .diagram {
+      margin: 28px 0 12px;
+      padding: 24px 20px 20px;
+      background: var(--ld-n-50);
+      border: 1px solid var(--ld-border);
+      border-radius: 10px;
+    }
+    .diagram svg { display: block; width: 100%; height: auto; max-width: 100%; }
+    .diagram-caption {
+      font-size: 14px;
+      color: var(--ld-n-600);
+      margin: 16px 4px 0;
+      line-height: 1.5;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 4px 4px 0;
+      font-size: 13px;
+      color: var(--ld-n-600);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid;
+    }
+
+    /* ---------- Footer ---------- */
+    footer.page-footer {
+      border-top: 1px solid var(--ld-border);
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 28px 32px 56px;
+      color: var(--ld-n-500);
+      font-size: 13px;
+    }
+    footer.page-footer p { margin: 0; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg width="20" height="20" viewBox="0 0 224 180" xmlns="http://www.w3.org/2000/svg" fill="#FFFFFF" aria-hidden="true">
+      <path d="M99 3 c-2 2 -2 5 0 8 l39 58 L76 41 c-3 -2 -7 0 -8 3 -2 4 0 7 4 9 l74 36 L7 96 c-4 0 -7 3 -7 7 s3 7 7 7 l139 6 -74 36 c-4 2 -5 5 -4 9 2 3 5 5 8 3 l62 -27 -39 58 c-2 3 -2 6 0 8 3 2 6 2 9 -1 L222 122 c3 -3 3 -10 0 -12 L108 4 c-3 -3 -6 -3 -9 -1 z"/>
+    </svg>
+    <span>LaunchDarkly</span>
+  </div>
+  <span class="tag">Internal · Engineering</span>
+</header>
+
+<header class="post-header">
+  <p class="eyebrow">Moonshot XXIII · readout</p>
+  <h1>SimAgent: what the moonshot proved (and where it goes)</h1>
+  <p class="dek">Four LLM-driven components, three disjoint write surfaces, one LaunchDarkly control plane. 152 iterations later, the loop closes and the agent gets measurably better while you sit in the LD UI. Notes on what generalized and what didn't.</p>
+  <p class="meta">Simulated Agents campaign · <span>internal</span></p>
+</header>
+
+<article>
+
+<h2>What we tried to prove</h2>
+
+<p>That <strong>LaunchDarkly can host the entire control plane for an autonomous, self-improving AI agent system</strong> — no code deploys after the initial wiring. Concretely: an LLM agent plays a non-trivial game with prompt/model/parameters served from an AI Config; the Agent Optimization SDK proposes new variations and grades them against acceptance statements held in other AI Configs; a separate read-only critic audits the scaffolding between runs and writes its findings back as repo commits; a promoter writes the SDK's best candidate back as a real AI Config variation and repoints targeting. Difficulty, scoring thresholds, opponent pool, and model whitelist are all LD UI edits.</p>
+
+<h2>The architecture</h2>
+
+<p>Four LLM-driven components, but only three of them have a write surface they own. That separation is the property that made the system debuggable.</p>
+
+<div class="diagram">
+  <svg viewBox="0 0 660 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diag-title diag-desc">
+    <title id="diag-title">SimAgent architecture</title>
+    <desc id="diag-desc">Four LLM-driven components writing to three disjoint surfaces: the simulation, LaunchDarkly AI Configs, and the source repository.</desc>
+
+    <defs>
+      <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#405BFF"/>
+      </marker>
+      <marker id="ar-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#A34FDE"/>
+      </marker>
+      <marker id="ar-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#FF9D29"/>
+      </marker>
+      <marker id="ar-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6D6E71"/>
+      </marker>
+    </defs>
+
+    <!-- ============ LD Control Plane (top, blue) ============ -->
+    <rect x="20" y="14" width="620" height="86" rx="8" fill="#EEF1FF" stroke="#405BFF" stroke-width="1.5"/>
+    <text x="36" y="36" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#405BFF">LAUNCHDARKLY · CONTROL PLANE</text>
+    <!-- three pills -->
+    <rect x="36" y="50" width="178" height="36" rx="6" fill="#FFFFFF" stroke="#405BFF" stroke-width="1"/>
+    <text x="125" y="73" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#191919">Player AI Config</text>
+    <rect x="232" y="50" width="178" height="36" rx="6" fill="#FFFFFF" stroke="#405BFF" stroke-width="1"/>
+    <text x="321" y="73" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#191919">Judge AI Config</text>
+    <rect x="428" y="50" width="178" height="36" rx="6" fill="#FFFFFF" stroke="#405BFF" stroke-width="1"/>
+    <text x="517" y="73" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#191919">Difficulty Flag</text>
+
+    <!-- ============ Agents row ============ -->
+    <!-- Player Agent -->
+    <rect x="40" y="160" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#191919" stroke-width="1.5"/>
+    <text x="120" y="184" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Player Agent</text>
+    <text x="120" y="204" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">LLM · drives sim</text>
+
+    <!-- Judge Agent -->
+    <rect x="250" y="160" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#191919" stroke-width="1.5"/>
+    <text x="330" y="184" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Judge Agent</text>
+    <text x="330" y="204" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">LLM · scores trace</text>
+
+    <!-- SDK + Promoter -->
+    <rect x="460" y="160" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#191919" stroke-width="1.5"/>
+    <text x="540" y="184" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Promoter</text>
+    <text x="540" y="204" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">proposes · commits</text>
+
+    <!-- ============ Arrows: LD serves agents ============ -->
+    <!-- Player Config → Player Agent -->
+    <path d="M 125 86 L 125 160" stroke="#405BFF" stroke-width="1.5" fill="none" marker-end="url(#ar-blue)"/>
+    <text x="132" y="128" font-family="Inter, sans-serif" font-size="11" fill="#405BFF">serves</text>
+    <!-- Judge Config → Judge Agent -->
+    <path d="M 321 86 L 321 160" stroke="#405BFF" stroke-width="1.5" fill="none" marker-end="url(#ar-blue)"/>
+    <text x="328" y="128" font-family="Inter, sans-serif" font-size="11" fill="#405BFF">serves</text>
+
+    <!-- ============ Arrow: SDK + Promoter → back to LD (writes variation) ============ -->
+    <path d="M 540 160 L 540 130 L 540 100" stroke="#405BFF" stroke-width="1.5" fill="none" marker-end="url(#ar-blue)"/>
+    <text x="548" y="128" font-family="Inter, sans-serif" font-size="11" fill="#405BFF" font-weight="500">writes variation</text>
+
+    <!-- ============ Sim Runtime (purple) ============ -->
+    <rect x="40" y="290" width="160" height="64" rx="8" fill="#F7EEFD" stroke="#A34FDE" stroke-width="1.5"/>
+    <text x="120" y="314" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Sim Runtime</text>
+    <text x="120" y="334" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">subterrans</text>
+
+    <!-- Player → Sim arrow (purple, SimCommands) -->
+    <path d="M 120 224 L 120 290" stroke="#A34FDE" stroke-width="1.5" fill="none" marker-end="url(#ar-purple)"/>
+    <text x="128" y="262" font-family="Inter, sans-serif" font-size="11" fill="#A34FDE" font-weight="500">SimCommands</text>
+
+    <!-- Sim → Judge arrow (gray, trace) -->
+    <path d="M 200 322 L 330 322 L 330 224" stroke="#6D6E71" stroke-width="1.5" fill="none" marker-end="url(#ar-gray)" stroke-dasharray="0"/>
+    <text x="240" y="316" font-family="Inter, sans-serif" font-size="11" fill="#6D6E71">trace</text>
+
+    <!-- Judge → SDK arrow (gray, score) -->
+    <path d="M 410 192 L 460 192" stroke="#6D6E71" stroke-width="1.5" fill="none" marker-end="url(#ar-gray)"/>
+    <text x="424" y="184" font-family="Inter, sans-serif" font-size="11" fill="#6D6E71">score</text>
+
+    <!-- ============ Critic + Repo (orange) ============ -->
+    <line x1="20" y1="395" x2="640" y2="395" stroke="#D1D6D9" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="36" y="420" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#6D6E71">SIDE PROCESS · OFFLINE AUDIT</text>
+
+    <rect x="40" y="434" width="160" height="60" rx="8" fill="#FFFFFF" stroke="#191919" stroke-width="1.5"/>
+    <text x="120" y="458" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Critic Agent</text>
+    <text x="120" y="478" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">LLM · audits</text>
+
+    <rect x="460" y="434" width="160" height="60" rx="8" fill="#FFF3E2" stroke="#FF9D29" stroke-width="1.5"/>
+    <text x="540" y="458" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#191919">Repo</text>
+    <text x="540" y="478" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle" fill="#6D6E71">source code</text>
+
+    <!-- Critic → Repo arrow -->
+    <path d="M 200 464 L 460 464" stroke="#FF9D29" stroke-width="1.5" fill="none" marker-end="url(#ar-orange)"/>
+    <text x="290" y="458" font-family="Inter, sans-serif" font-size="11" fill="#FF9D29" font-weight="500">writes commits</text>
+    <text x="290" y="478" font-family="Inter, sans-serif" font-size="11" fill="#6D6E71" font-style="italic">(reads logs across iterations)</text>
+  </svg>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-swatch" style="background:#EEF1FF;border-color:#405BFF"></span>writes to LaunchDarkly</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#F7EEFD;border-color:#A34FDE"></span>writes to Sim</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#FFF3E2;border-color:#FF9D29"></span>writes to Repo</span>
+  </div>
+
+  <p class="diagram-caption"><strong>Three agents, three disjoint write targets.</strong> Player → Sim (SimCommands); SDK + Promoter → LaunchDarkly (AI Config variations); Critic → Repo (commits). The Judge is part of the loop but doesn't own a write surface — it just outputs scores into the SDK. Disjoint authority means a bug in one surface can't corrupt another, and every config change has a specific auditable owner.</p>
+</div>
+
+<h2>Results</h2>
+
+<p>152 game iterations across ~12 hours of wall-clock, 9 SDK optimization cycles, 5 rounds of the automated YOLO sweep on top.</p>
+
+<table class="results-table">
+  <thead>
+    <tr>
+      <th>Phase</th>
+      <th>Iterations</th>
+      <th>Victory rate</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pre-cleanup</td>
+      <td>1–100</td>
+      <td class="num">~0%</td>
+      <td>Agent looked broken. Was actually fine — the digest was lying to it.</td>
+    </tr>
+    <tr>
+      <td>Post-cleanup</td>
+      <td>101–152</td>
+      <td class="num"><em>46%</em></td>
+      <td>Critic-applied fixes unblocked the agent.</td>
+    </tr>
+    <tr>
+      <td>Final cycle (9)</td>
+      <td>148–152</td>
+      <td class="num"><em>80%</em></td>
+      <td>4 of 5 victories. Judges scored 0.92 / 0.82.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The inflection was <strong>cycle 6</strong>: first time both judges cleared their thresholds (victory ≥ 0.6, efficiency ≥ 0.4) on the same iteration. Cycles 7–9 all held that pass — four consecutive judge-validated cycles. The critic produced <strong>17 applied commits</strong> across the campaign (28 distinct issues, 95 findings reviewed). Demo artifact is <code>data/notebook/optimization-latest.{md,png}</code>, per-iteration breakdown with judge scores and rationales.</p>
+
+<h2>The first 100 iterations failed for one reason</h2>
+
+<p>Win rate sat near 0% from iter 1 to ~100. The natural read was "the SDK isn't proposing good variations." That was wrong. The prompts were fine. The digest the agent was making decisions against had four structural bugs: chamber coordinates in fixed-point units (not tiles), <code>food_stored</code> reporting only the entrance pool (capped at 2048), enemy worker counts including underground ones, chamber-overlap checks using unshifted rectangles. The agent had no chance.</p>
+
+<p>The structural critic — running over batches of past iterations, not inside any single one — caught all four. None of these were visible inside a single trace; the agent looked like it was making reasonable decisions and losing. The pattern across iterations was what gave them up.</p>
+
+<h2>Patterns worth carrying out of this</h2>
+
+<h3>When an optimizer produces bad outputs, audit the inputs first</h3>
+
+<p>The agent looked broken for 100 iterations because the inputs were broken, not the optimizer. When an optimization loop converges on apparently-bad outputs, the optimizer is rarely the problem. The observations the agent sees are.</p>
+
+<h3>Disjoint write surfaces make the system debuggable</h3>
+
+<p>Three agents writing to three non-overlapping targets meant a bug in one surface could never corrupt another. When the agent underperformed, the SDK's variation logs and the critic's audit reports independently pointed at the same root cause. The disjoint authority is also what made the "no code deploy" claim true — every configuration change had a specific, auditable owner.</p>
+
+<h3>A read-only auditor over time sees what an agent in the moment can't</h3>
+
+<p>The critic surfaced patterns across 3–5 iterations that any individual trace would have missed: <em>agents keep marking dig tiles at y=0</em>, <em><code>food_stored</code> is capped at 2048</em>, <em><code>validChamberAnchors</code> empty doesn't mean placement fails</em>. Whenever you have an agent system producing output, a read-only auditor over a recent window will find systemic issues the agent itself can't.</p>
+
+<h3>Instrument the trust signal at least as well as the agent</h3>
+
+<p>The judge silently returned <code>score=0.0</code> whenever it emitted prose instead of JSON, because the SDK wraps the parse in <code>except Exception: return JudgeResult(score=0.0)</code>. "The agent didn't pass" and "the judge couldn't grade" looked identical. Fixing this — pre-parse, retry with a sterner reminder, <code>MISSING</code> marker distinct from <code>0.0</code> — was the single change that turned the loop from "noisy and uncertain" to "debuggable." Whenever you have an LLM grading another LLM, instrument the evaluator at least as well as the agent. Otherwise you're optimizing against noise.</p>
+
+<h3>Cycle-over-cycle convergence is the real signal</h3>
+
+<p>The campaign produced 44 individual victories; any one of them could have been luck. The trustworthy result was the four consecutive cycles where SDK + judge consensus held. <strong>The closed loop is the artifact, not the agent.</strong> For customer adoption this matters: a clever prompt isn't a story, an auto-improving system with demonstrated convergence is.</p>
+
+<h2>Where this can go from here</h2>
+
+<p>Three reasonable next destinations, ordered by lift.</p>
+
+<h3>1. Publish this as an internal blog</h3>
+
+<p>The campaign writeup is in blog shape already — narrative arc, architecture diagram, demo script, data table. 30–60 minutes of editing. Best fit: engineers and PMs who want a worked example of what AI Configs + the Optimization SDK can do end-to-end.</p>
+
+<h3>2. Adapt to a customer-facing demo</h3>
+
+<p>The architectural pattern transfers cleanly — three agent surfaces, LD as the spine, an external simulation as the test environment. <strong>The blocker is the game.</strong> subterrans is AGPL-3.0-or-later; we isolate it behind a subprocess + JSONL stdio boundary, which is safe for internal use under AGPL §13, but a customer demo needs either (a) a permissively-licensed game, (b) a different test environment entirely, or (c) explicit AGPL licensing for the demo. Option (b) is the most interesting — code-review agent, support-ticket triage, tool-use eval. The pattern doesn't depend on the domain.</p>
+
+<h3>3. Productionize</h3>
+
+<p>Fargate deploy, swap Anthropic for self-hosted models, threshold-triggered optimization runs (a production metric regression kicks off a new SDK round automatically). Interesting <em>now</em> in a way it wasn't before, because the loop is demonstrated to converge — not just "it could work."</p>
+
+<p>Smaller branches worth a sentence: <strong>meta-optimization</strong> of the judge prompts themselves against a hand-rated corpus of game traces; <strong>multi-environment</strong> agent loops running across multiple test environments simultaneously (the <code>bot_class</code> targeting plumbing already supports parallel lineages).</p>
+
+<h2>Bottom line</h2>
+
+<p>The campaign is demo-complete. The artifact is ready to ship as an internal blog and, with a non-AGPL test-environment swap, as a customer-facing capability demo. The headline claim — <em>LaunchDarkly as the control plane for a self-improving agent system, with code reduced to integration glue</em> — is supported empirically by 152 iterations and four consecutive judge-validated cycles.</p>
+
+</article>
+
+<footer class="page-footer">
+  <p>Moonshot XXIII · for internal distribution. See <code>SUMMARY.md</code> for the long-form writeup, <code>demo.md</code> for the demo script, <code>iterations.md</code> for the per-iteration data table.</p>
+</footer>
+
+</body>
+</html>
